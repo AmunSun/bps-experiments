@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the experiments or numerical records."
+title: "TR-BPS: Experiments for High-Accuracy Sampling by Smoothing and Terminal Rejection"
+type: software
+authors:
+  - family-names: Sun
+    given-names: Qixuan
+license: Apache-2.0

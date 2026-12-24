@@ -1,0 +1,9 @@
+/output/
+/.venv/
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.DS_Store
+Thumbs.db
