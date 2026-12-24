@@ -6,3 +6,8 @@ authors:
   - family-names: Sun
     given-names: Qixuan
 license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-24
+repository-code: "https://github.com/AmunSun/bps-experiments"
+url: "https://github.com/AmunSun/bps-experiments/releases/tag/v0.1.0"
+commit: "1647589f6897b418a53e4040f1fbb47aa58d3d3e"

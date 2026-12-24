@@ -1,7 +1,7 @@
 # TR-BPS experiments
 
 Reproduction code for Section 6 of Qixuan Sun's *High-Accuracy Sampling by
-Smoothing and Terminal Rejection*. The references below use the 47-page paper.
+Smoothing and Terminal Rejection*.
 Run on CPU with Python 3.12. All inputs for the default run are included.
 
 | Experiment | What you can reproduce | Paper |
@@ -11,6 +11,9 @@ Run on CPU with Python 3.12. All inputs for the default run are included.
 | C. Matched endpoints | Simulate shared paths and recompute paired jackknife intervals | Figure 5C, Table 6 |
 | D. Truncated Gaussian ball | Integrate the radial densities and solve for feasible smoothing scales | Figure 5D |
 | E. Double-L1 logistic regression | Redraw the three panels from [archived summaries](records/logistic.json) | Figure 6 |
+
+The windowed BPS baseline in [trials.py](scripts/trials.py) implements
+[Algorithm 1 of Lu and Luo](https://arxiv.org/pdf/2607.28413v2#page=8).
 
 The original trajectory generator and individual runs for E are not included.
 Redrawing Figure 6 does not rerun the logistic regression experiment.
