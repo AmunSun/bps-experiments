@@ -131,7 +131,9 @@ def ablations():
 
     c, d, ref = read("terminal.csv"), read("ball.csv"), read("reference.csv")
     fig, ((a, b), (e, f)) = plt.subplots(2, 2, figsize=(6.5, 4.9))
-    fig.subplots_adjust(left=0.106, right=0.979, bottom=0.098, top=0.925, wspace=0.37, hspace=0.57)
+    fig.subplots_adjust(
+        left=0.106, right=0.979, bottom=0.098, top=0.925, wspace=0.37, hspace=0.57
+    )
     for ax, title in [
         (a, "C1   Gap versus cost"),
         (b, "C2   Gap at matched horizons"),
@@ -163,26 +165,40 @@ def ablations():
         ax.axhline(0, color=teal, ls=":", lw=1)
     a.set_xscale("log")
     a.set(
-        ylim=(-4, 69), yticks=[0, 20, 40, 60], xlim=(12, 10300), xlabel="Block queries per output"
+        ylim=(-4, 69),
+        yticks=[0, 20, 40, 60],
+        xlim=(12, 10300),
+        xlabel="Block queries per output",
     )
     a.set_xticks([20, 100, 500, 2000, 8000], ["20", "100", "500", "2,000", "8,000"])
     a.legend(loc="upper right")
-    b.set(xlim=(57, 168), ylim=(-2.2, 6.1), yticks=[-2, 0, 2, 4, 6], xlabel=r"BPS horizon $T$")
-    b.set_xticks([64, 83.919374, 108, 135.590146, 160], ["64", "84", "108", "136", "160"])
+    b.set(
+        xlim=(57, 168),
+        ylim=(-2.2, 6.1),
+        yticks=[-2, 0, 2, 4, 6],
+        xlabel=r"BPS horizon $T$",
+    )
+    b.set_xticks(
+        [64, 83.919374, 108, 135.590146, 160], ["64", "84", "108", "136", "160"]
+    )
     b.legend(loc="upper right", ncol=2, columnspacing=1.1, fontsize=7.3)
     for key, label, color, mark, style in [
         ("full", "Full smoothing", rust, "s", "--"),
         ("peel", "Quadratic peeling", teal, "o", "-"),
     ]:
         for ax, col in [(e, "accept_"), (f, "kappa_")]:
-            line(ax, d["d"], d[col + key], label, color, mark, style, fill=key == "peel")
+            line(
+                ax, d["d"], d[col + key], label, color, mark, style, fill=key == "peel"
+            )
     for ax in (e, f):
         ax.set_yscale("log")
         ax.set_xlabel(r"Dimension $d$")
     e.set_xscale("log", base=2)
     e.set(xlim=(1.6, 625), ylim=(1e-48, 1e2), ylabel="Equilibrium acceptance")
     e.set_xticks([2, 8, 32, 128, 512], ["2", "8", "32", "128", "512"])
-    e.set_yticks([1e-45, 1e-30, 1e-15, 1], [r"$10^{-45}$", r"$10^{-30}$", r"$10^{-15}$", "1"])
+    e.set_yticks(
+        [1e-45, 1e-30, 1e-15, 1], [r"$10^{-45}$", r"$10^{-30}$", r"$10^{-15}$", "1"]
+    )
     e.legend(loc="lower left")
     f.set_xscale("log", base=2)
     f.set(xlim=(1.6, 625), ylim=(2, 580), ylabel=r"Condition number $\kappa$")
@@ -198,8 +214,10 @@ def logistic():
     a = fig.add_axes([0.107, 0.605, 0.55, 0.315])
     b = fig.add_axes([0.107, 0.103, 0.368, 0.305])
     c = fig.add_axes([0.615, 0.103, 0.362, 0.305])
-    a.set_title(r"E1   Mean absolute difference between neighbors  ($d=16$)", loc="left")
-    b.set_title(r"E2   Tighter tolerances  ($d=16$)", loc="left")
+    a.set_title(
+        r"E1   Mean absolute difference between neighbors  ($d=16$)", loc="left"
+    )
+    b.set_title(r"E2   Terminal test  ($d=16$)", loc="left")
     c.set_title("E3   Increasing dimension", loc="left")
     part = data["part1_highprec"]
     methods = part["methods"]
@@ -211,9 +229,9 @@ def logistic():
         ("ULPDA (1:1)", "ULPDA (1:1)", rose, "x", "--"),
         ("MYULA (h=0.02)", "MYULA (h = 0.02)", violet, "v", "-."),
         ("MYULA (h=0.005)", "MYULA (h = 0.005)", blue, "^", ":"),
-        ("Direct Moreau BPS", "Direct Moreau BPS", rust, "s", "--"),
-        ("Crossing TR-BPS (ours)", "Crossing TR-BPS", teal, "o", "-"),
-        ("TR-MALA (ours red.)", "TR-MALA", gold, "D", "-"),
+        ("Direct Moreau BPS", "Moreau BPS\n(no terminal test)", rust, "s", "--"),
+        ("Crossing TR-BPS (ours)", "Crossing TR-BPS (ours)", teal, "o", "-"),
+        ("TR-MALA (ours red.)", "TR-MALA (ours)", gold, "D", "-"),
     ]:
         pts = methods[key]
         line(
@@ -234,38 +252,69 @@ def logistic():
         xlabel="Block queries per output",
         ylabel="Absolute error",
     )
-    a.set_xticks([200, 500, 1000, 2000, 5000, 10000], ["200", "500", "1k", "2k", "5k", "10k"])
+    a.set_xticks(
+        [200, 500, 1000, 2000, 5000, 10000], ["200", "500", "1k", "2k", "5k", "10k"]
+    )
     a.set_yticks([1e-4, 1e-3, 1e-2, 1e-1, 1])
-    a.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), labelspacing=0.70, fontsize=8.0)
+    a.legend(
+        loc="center left", bbox_to_anchor=(1.01, 0.5), labelspacing=0.44, fontsize=7.25
+    )
     a.text(164, 0.00166, "Smoothing bias", fontsize=7.3, color=ink, va="bottom")
     a.text(164, 0.000155, "MC noise", fontsize=7.3, color=slate, va="bottom")
-    for ax, group, field in [(b, "part2_highacc", "eps"), (c, "part3_dim_scaling", "d")]:
+    for ax, group, field in [
+        (b, "part2_highacc", "eps"),
+        (c, "part3_dim_scaling", "d"),
+    ]:
         rows = data[group]["rows"]
         x = [r[field] for r in rows]
         series = [
-            ("unif", "Uniform TR-BPS", blue, "^", "-."),
-            ("cross", "Crossing TR-BPS", teal, "o", "-"),
+            ("unif", "Uniform TR-BPS (ours)", blue, "^", "-."),
+            ("cross", "Crossing TR-BPS (ours)", teal, "o", "-"),
         ]
         if ax == b:
             series = [
-                ("myula", "MYULA (model)", violet, "v", ":"),
-                ("direct", "Direct Moreau BPS", rust, "s", "--"),
-            ] + series
+                ("direct", "Uniform: off", rust, "s", "--"),
+                ("unif", "Uniform: on", blue, "^", "-."),
+                ("cross", "Crossing: on", teal, "o", "-"),
+                ("plain", "Crossing: off", violet, "x", ":"),
+            ]
         for k, label, col, mark, style in series:
             q = [r[k + "_Q"] for r in rows]
-            err = None if k == "myula" else [1.96 * r[k + "_Q_se"] for r in rows]
-            line(ax, x, q, label, col, mark, style, err, fill=k == "cross")
+            err = [1.96 * r[k + "_Q_se"] for r in rows]
+            line(
+                ax,
+                x,
+                q,
+                label,
+                col,
+                mark,
+                style,
+                err,
+                fill=k == "unif" or (k == "cross" and ax != b),
+            )
         ax.set_yscale("log")
         ax.set_ylabel("Block queries per output")
     tolerance(b)
-    b.set_ylim(3900, 4.4e8)
-    b.set_yticks([1e4, 1e5, 1e6, 1e7, 1e8])
-    b.legend(loc="upper left", fontsize=7.05, handlelength=1.45, labelspacing=0.23)
+    b.set_ylim(1e5, 5.0e8)
+    b.set_yticks([1e5, 1e6, 1e7, 1e8])
+    handles, labels = b.get_legend_handles_labels()
+    order = [0, 1, 3, 2]
+    b.legend(
+        [handles[j] for j in order],
+        [labels[j] for j in order],
+        loc="upper left",
+        ncol=2,
+        columnspacing=0.7,
+        fontsize=6.9,
+        handlelength=1.3,
+        labelspacing=0.28,
+    )
     c.set_xscale("log", base=2)
     c.set(xlabel=r"Dimension $d$", xlim=(6.5, 225), ylim=(870, 3.7e5))
     c.set_xticks([8, 16, 32, 64, 128], ["8", "16", "32", "64", "128"])
     c.set_yticks(
-        [1000, 3000, 10000, 30000, 100000, 300000], ["1k", "3k", "10k", "30k", "100k", "300k"]
+        [1000, 3000, 10000, 30000, 100000, 300000],
+        ["1k", "3k", "10k", "30k", "100k", "300k"],
     )
     c.legend(loc="upper left", fontsize=7.35)
     last = data["part3_dim_scaling"]["rows"][-1]
@@ -275,7 +324,9 @@ def logistic():
         xytext=(128, 1.16 * last["cross_Q"]),
         arrowprops=dict(arrowstyle="<->", lw=0.9, color=ink),
     )
-    c.text(136, 68000, f"{last['speedup']:.2f}×", fontsize=7.4, va="center", weight="bold")
+    c.text(
+        136, 68000, f"{last['speedup']:.2f}×", fontsize=7.4, va="center", weight="bold"
+    )
     finish(fig, "double_l1_logreg")
 
 

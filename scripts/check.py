@@ -1,5 +1,6 @@
 """Compare replayed statistics to the paper's tables and plotting inputs."""
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -24,10 +25,26 @@ def check():
     assert len(rows) == len(methods) == len(table)
     for method, line in zip(methods, rows):
         values = table.loc[method]
-        printed = [format(x, ",.3f" if key == "attempts" else ",.1f") for key, x in values.items()]
+        printed = [
+            format(x, ",.3f" if key == "attempts" else ",.1f")
+            for key, x in values.items()
+        ]
         expected = line.replace("\\textbf{", "").replace("}", "").rstrip("\\")
         assert printed == expected.split(" & ")[1:], (method, printed, expected)
     print("Table 2: all 28 printed values match")
+
+    def e2_rows(folder):
+        data = json.loads((folder / "logistic.json").read_text(encoding="utf-8"))
+        return pd.DataFrame(data["part2_highacc"]["rows"])
+
+    assert_frame_equal(
+        e2_rows(ROOT),
+        e2_rows(REFERENCE.parent / "records"),
+        check_exact=False,
+        rtol=1e-11,
+        atol=1e-12,
+    )
+    print("Table 7: E2 projected costs and measured summaries match the archive")
 
 
 if __name__ == "__main__":

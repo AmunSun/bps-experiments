@@ -54,7 +54,28 @@ rejection probability is saved separately when acceptance rounds to one.
 
 ## E · Logistic regression (Appendix E.6)
 
-[draw.py](scripts/draw.py) reads the first three summaries in
-[logistic.json](records/logistic.json) for E1–E3. The MYULA cost in E2
-is a model projection. E3 plots mean costs and uncertainty for two clocks.
-There are no trajectory data or seeds for E in this repository.
+[draw.py](scripts/draw.py) uses the first three sections of
+[logistic.json](records/logistic.json) for E1–E3. E1 and E3 retain the original
+summary data; their seeds and individual trajectories are not available.
+E2 replaces the old nominal comparison. Its [design](E2.md) and [individual
+records](records/e2.csv) are included.
+
+Each E2 row is one independent output. Seeds start at 25122500 and increase
+by one in file order, over the six decreasing tolerances, then the four arms
+below, then 128 replicates. All tests and restarts use the same output's
+random stream. Replicates are independent across arms.
+
+| Arm key | Bounce clock | Terminal test | Sampler |
+| --- | --- | --- | --- |
+| direct | Uniform | off | Moreau BPS |
+| unif | Uniform | on | TR-BPS |
+| plain | Crossing | off | Moreau BPS |
+| cross | Crossing | on | TR-BPS |
+
+`attempts` counts trajectories, including failed terminal tests. `refresh`,
+`bounces` and `rejected` count refreshes, true bounces and rejected bounce
+proposals across all attempts. `calls` is their sum plus `attempts`.
+`queries` charges five per call plus eight per terminal test. `x1` to `x16`
+are the coordinates returned. The reduction computes means, sample standard
+errors of the query means and the separate MYULA projection. Error bars are
+1.96 standard errors, not bounds on the output distribution.
